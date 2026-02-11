@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Jadwal_ahmad</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-card">
+    <h2>EDIT JADWAL</h2>
+
+    <form method="post" action="/update">
+        <input type="hidden" name="id_ahmad" value="{{ data_ahmad.id }}">
+
+        <label class="form-label">Hari</label>
+        <input name="hari_ahmad" value="{{ data_ahmad.hari }}" class="form-control">
+
+        <label class="form-label">Jam Awal</label>
+        <input type="time" name="jam_awal_ahmad" value="{{ data_ahmad.jam_awal }}" class="form-control">
+
+        <label class="form-label">Jam Akhir</label>
+        <input type="time" name="jam_akhir_ahmad" value="{{ data_ahmad.jam_akhir }}" class="form-control">
+
+        <label class="form-label">Kelas</label>
+        <input name="kelas_ahmad" value="{{ data_ahmad.kelas }}" class="form-control">
+
+        <label class="form-label">Mapel</label>
+        <input name="mapel_ahmad" value="{{ data_ahmad.mapel }}" class="form-control">
+
+        <label class="form-label">Guru</label>
+        <input name="guru_ahmad" value="{{ data_ahmad.guru }}" class="form-control">
+
+        <div class="form-divider"></div>
+
+        <button class="btn-submit">UPDATE</button>
+        <a href="/jadwal" class="btn-back">BATAL</a>
+    </form>
+</div>
+
+</body>
+</html>

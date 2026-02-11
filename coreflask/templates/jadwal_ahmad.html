@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jadwal_ahmad</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-card">
+    <h2>JADWAL PELAJARAN</h2>
+
+    <a href="/tambah" class="btn-submit">+ TAMBAH JADWAL</a>
+
+    <div class="form-divider"></div>
+
+    <table class="table" border="1" width="100%">
+        <thead>
+            <tr>
+                <th>Hari</th>
+                <th>Jam</th>
+                <th>Kelas</th>
+                <th>Mapel</th>
+                <th>Guru</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for j in jadwal_ahmad %}
+            <tr>
+                <td>{{ j.hari }}</td>
+                <td>{{ j.jam_awal }} - {{ j.jam_akhir }}</td>
+                <td>{{ j.kelas }}</td>
+                <td>{{ j.mapel }}</td>
+                <td>{{ j.guru }}</td>
+                <td>
+                    <a href="/edit/{{ j.id }}" class="btn-submit">Edit</a>
+                    <a href="/hapus/{{ j.id }}" class="btn-delete">Hapus</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="form-divider"></div>
+
+    <a href="/dashboard" class="btn-back">KEMBALI</a>
+</div>
+
+</body>
+</html>

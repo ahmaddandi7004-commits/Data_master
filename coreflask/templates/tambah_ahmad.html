@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Jadwal_ahmad</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-card">
+    <h2>TAMBAH JADWAL</h2>
+
+    <form method="post">
+        <label class="form-label">Hari</label>
+        <input name="hari_ahmad" class="form-control" required>
+
+        <label class="form-label">Jam Awal</label>
+        <input type="time" name="jam_awal_ahmad" class="form-control" required>
+
+        <label class="form-label">Jam Akhir</label>
+        <input type="time" name="jam_akhir_ahmad" class="form-control" required>
+
+        <label class="form-label">Kelas</label>
+        <input name="kelas_ahmad" class="form-control">
+
+        <label class="form-label">Mapel</label>
+        <input name="mapel_ahmad" class="form-control">
+
+        <label class="form-label">Guru</label>
+        <input name="guru_ahmad" class="form-control">
+
+        <div class="form-divider"></div>
+
+        <button class="btn-submit">SIMPAN</button>
+        <a href="/jadwal" class="btn-back">BATAL</a>
+    </form>
+</div>
+
+</body>
+</html>

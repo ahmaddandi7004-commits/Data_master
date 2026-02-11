@@ -1,0 +1,229 @@
+/* =====================================================
+   GOOGLE FONT
+===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+
+/* =====================================================
+   ROOT SETTING (OPTIONAL - FUTURE READY)
+===================================================== */
+:root {
+    --color-text-main: #e5e7eb;
+    --color-heading: #c7d2fe;
+    --color-primary: #9d4edd;
+    --color-secondary: #00bbf9;
+    --color-danger: #ef4444;
+    --color-dark: #1f2937;
+
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+
+/* =====================================================
+   GLOBAL BODY
+===================================================== */
+body {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-text-main);
+
+    background: radial-gradient(circle at top, #1b1f3b 0%, #050816 70%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+/* =====================================================
+   BACKGROUND STAR EFFECT
+===================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(1.5px 1.5px at 20% 30%, #ffffff 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 40%, #ffffff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 40% 80%, #ffffff 50%, transparent 51%);
+
+    opacity: 0.4;
+    z-index: -1;
+}
+
+
+/* =====================================================
+   GLASS CARD CONTAINER
+===================================================== */
+.glass-card {
+    max-width: 800px;
+    padding: 3rem 2.5rem;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 0 35px rgba(138, 43, 226, 0.35);
+    animation: fadeIn 0.6s ease-out;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 50px rgba(0, 187, 249, 0.5);
+}
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+h2 {
+    margin-bottom: 2rem;
+
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--color-heading);
+}
+
+
+/* =====================================================
+   FORM ELEMENT
+===================================================== */
+.form-label {
+    font-weight: 600;
+    color: var(--color-heading);
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.3rem;
+
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--color-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.3);
+}
+
+.form-divider {
+    height: 2px;
+    margin: 2rem 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-primary),
+        var(--color-secondary),
+        transparent
+    );
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+.btn-submit,
+.btn-back,
+.btn-delete {
+    padding: 0.8rem 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    border: none;
+    border-radius: 14px;
+
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: all 0.25s ease;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--color-primary), #5a4fcf);
+    color: #ffffff;
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #64748b, #94a3b8);
+    color: #ffffff;
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #dc2626, var(--color-danger));
+    color: #ffffff;
+}
+
+.btn-submit:hover,
+.btn-back:hover,
+.btn-delete:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(0, 187, 249, 0.6);
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead tr {
+    background: linear-gradient(90deg, var(--color-primary), #5a4fcf);
+}
+
+.table thead th {
+    padding: 0.8rem;
+    text-align: center;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 600px) {
+    .glass-card {
+        padding: 1.5rem 1rem;
+    }
+}
